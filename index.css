@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@media screen {
+  .print-only {
+    display: none !important;
+  }
+}
+
+@media print {
+  /* Legal size in Landscape orientation */
+  /* Replaced below */
+
+  body {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    background: white;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .no-print-top {
+    display: none !important;
+  }
+
+  .report-container {
+    border: 3px solid black !important; /* Neat and perfect page border */
+    box-shadow: none !important;
+    margin: 0 !important; /* Let @page handle margins */
+    padding: 20px !important;
+    width: 100% !important;
+    box-sizing: border-box;
+  }
+
+  @page {
+    /* Set exactly to legal landscape and add explicit page margin rules */
+    size: legal landscape;
+    margin: 15mm; 
+  }
+
+  /* Make sure background wrappers don't clip the page borders */
+  .min-h-screen {
+    min-height: auto !important;
+    background: transparent !important;
+  }
+
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+
+  th, td {
+    border: 1px solid black !important;
+    padding: 8px !important;
+    color: black !important;
+    background: transparent !important;
+  }
+
+  /* Force background colors on table headers specifically if needed, but plain white/black is cleaner for reports */
+  th {
+    background-color: #f3f4f6 !important;
+    -webkit-print-color-adjust: exact;
+  }
+}
